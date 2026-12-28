@@ -260,19 +260,6 @@ export const projects = [
     code: "https://github.com/moohiit/e-com-shop",
   },
   {
-    title: "AI Interview Prep Platform",
-    categories: ["GenAI", "Full-stack"],
-    image: "/images/PrepAi.webp",
-    description:
-      "AI-powered platform that generates interview questions and provides real-time feedback to help candidates prepare effectively.",
-    architecture: [
-      "AI question generation tuned per role and difficulty level",
-    ],
-    tech: ["Next.js", "Node.js", "Express.js", "MongoDB", "Git"],
-    demo: "https://ai-interview-prep-mohit.vercel.app/",
-    code: "https://github.com/moohiit/ai-interview-prep",
-  },
-  {
     title: "Social Media & Messaging Platform",
     categories: ["Full-stack"],
     image: "/images/sastagram.webp",
