@@ -4,7 +4,7 @@ import Icon from "./Icon.jsx";
 // The card is drawn by spotify-recently-played (github.com/JeffreyCA/spotify-recently-played-readme),
 // which holds this account's Spotify authorization. It shows "Nothing to show" when Spotify reports
 // no recent plays: private sessions, podcasts and plays on another account are not counted.
-const SPOTIFY_USER = "316rzbhecq2khqsc4ysqdhbgqmdu";
+const SPOTIFY_USER = "31uucrntcekoujf57mh5r3hz2yoe";
 
 export default function Spotify() {
   const [failed, setFailed] = useState(false);
