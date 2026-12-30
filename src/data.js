@@ -31,6 +31,7 @@ export const statusConfig = {
     { name: "Fluxus Forge", url: "https://fluxusforge.in" },
     { name: "Developer portal", url: "https://developers.fluxusforge.in" },
     { name: "AI Playground", url: "https://aiplayground.mohitpatel.org" },
+    { name: "PrivateChat", url: "https://chat.mohitpatel.org", probe: "https://chat.mohitpatel.org/favicon.ico" },
   ],
 };
 
@@ -535,7 +536,7 @@ export const caseStudies = {
       title: "One message, encrypted end to end",
       nodes: [
         { id: "alice", label: "Alice's browser", sub: "Web Crypto · IndexedDB", col: 0, row: 1 },
-        { id: "app", label: "Next.js on Vercel", sub: "sign-in · keys · tickets", col: 1, row: 0 },
+        { id: "app", label: "Next.js on Vercel", sub: "sign-in · tickets", col: 1, row: 0 },
         { id: "turso", label: "Turso", sub: "accounts · public keys", col: 2.5, row: 0 },
         { id: "room", label: "Durable Object room", sub: "relays ciphertext", col: 1.5, row: 1 },
         { id: "r2", label: "R2", sub: "encrypted media", col: 1.5, row: 2 },
