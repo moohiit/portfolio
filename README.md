@@ -8,7 +8,7 @@ Built as a fully static, serverless React app: no backend server, deployable to 
 
 1. **Hero** — WebGL shader background over a perspective grid floor, display-type name reveal, typewriter roles, and a "live console" card (experience stats, what's being built now, and live reachability and latency for the products, probed from the visitor's browser)
 2. **What I Do** — full-stack apps, AI integrations, mobile apps, API design & DevOps
-3. **Selected Work** — Fluxus Forge and AI Playground (featured), Quikkred Collect, the Quikkred API, Splitzy, ShopEase, PrepAI, SastaGram and Watchman, with category filters and build-story case studies that include an animated request-flow diagram
+3. **Selected Work** — Fluxus Forge, AI Playground and PrivateChat (featured), Quikkred Collect, the Quikkred API, Splitzy, ShopEase, SastaGram and Watchman, with category filters and build-story case studies that include an animated request-flow diagram
 4. **Experience** — Quikkred (Backend Developer, current) · Life Layer Health Solutions · Ducat Academy, on a scroll-drawn timeline with impact numbers per role
 5. **Impact** — Splitzy on Play Store, live products, 10x API performance, certifications
 6. **Skills** — skill cards with usage counted from the projects and jobs on the page (no self-rated percentages)
@@ -23,8 +23,9 @@ The Testimonials section stays hidden until real recommendations are added in `s
 
 ## Tech Stack
 
-- **React 18** + **Vite 5** — static build, no SSR needed
-- **Motion** (Framer Motion) — scroll reveals, split-text headings, layout animations, modals
+- **React 19** + **Vite 8** — static build, no SSR needed; React ships as its own file so content updates don't re-download it
+- **Motion** — scroll reveals, split-text headings, layout animations, modals; its animation features load just after first paint (`LazyMotion`)
+- **Lucide** icons and Font Awesome Free brand logos as inline SVG (`src/components/Icon.jsx`), with no icon font to download
 - **Lenis** — smooth scrolling
 - **OGL** — the hero's WebGL shader (lazy-loaded)
 - Token-based CSS design system in `src/styles/theme.css` — no CSS framework; light mode only redefines tokens

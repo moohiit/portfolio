@@ -1,5 +1,6 @@
 import { achievements } from "../data.js";
 import { Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 export default function Achievements() {
   return (
@@ -12,13 +13,13 @@ export default function Achievements() {
               {a.image ? (
                 <img src={a.image} alt="" className="impact-img" loading="lazy" width="48" height="48" />
               ) : (
-                <span className="icon-tile"><i className={a.icon} aria-hidden="true"></i></span>
+                <span className="icon-tile"><Icon name={a.icon} /></span>
               )}
               <h3 className="card-title">{a.title}</h3>
               <p className="card-text">{a.desc}</p>
               {a.link && (
                 <a href={a.link} className="text-link" target="_blank" rel="noopener noreferrer">
-                  View <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                  View <Icon name="fas fa-arrow-right" />
                 </a>
               )}
             </Reveal>

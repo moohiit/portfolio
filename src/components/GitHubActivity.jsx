@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchProfile, GITHUB_USERNAME } from "../lib/github.js";
+import Icon from "./Icon.jsx";
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 // Public, token-free mirror of the GitHub contribution graph (full 12 months, per-day level 0-4).
@@ -190,7 +191,7 @@ export default function GitHubActivity() {
               <p className="github-bio">Backend Developer · Node.js · MERN · GenAI</p>
             </div>
             <a href={`https://github.com/${GITHUB_USERNAME}`} className="btn btn-ghost btn-sm github-follow-btn" target="_blank" rel="noopener noreferrer">
-              <i className="fab fa-github"></i> Follow
+              <Icon name="fab fa-github" /> Follow
             </a>
           </div>
 

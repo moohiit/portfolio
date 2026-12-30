@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { projects } from "../data.js";
 import { BeamBorder, Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 const MAX_TECH = 6;
 
@@ -28,27 +29,27 @@ function Links({ p, onOpenCaseStudy }) {
     <div className="project-links">
       {p.storyKey && (
         <button className="btn btn-primary btn-sm" onClick={() => onOpenCaseStudy(p.storyKey)}>
-          <i className="fas fa-book-open" aria-hidden="true"></i> Build story
+          <Icon name="fas fa-book-open" /> Build story
         </button>
       )}
       {p.demo && (
         <a href={p.demo} className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
-          Live demo <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          Live demo <Icon name="fas fa-arrow-up-right-from-square" />
         </a>
       )}
       {p.site && (
         <a href={p.site} className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
-          Website <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          Website <Icon name="fas fa-arrow-up-right-from-square" />
         </a>
       )}
       {p.playStore && (
         <a href={p.playStore} className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
-          <i className="fab fa-google-play" aria-hidden="true"></i> Google Play
+          <Icon name="fab fa-google-play" /> Google Play
         </a>
       )}
       {p.code && (
         <a href={p.code} className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
-          <i className="fab fa-github" aria-hidden="true"></i> Code
+          <Icon name="fab fa-github" /> Code
         </a>
       )}
     </div>
@@ -136,7 +137,7 @@ export default function Projects({ onOpenCaseStudy }) {
               {f.architecture && (
                 <ul className="arch-list">
                   {f.architecture.map((a) => (
-                    <li key={a}><i className="fas fa-diagram-project" aria-hidden="true"></i>{a}</li>
+                    <li key={a}><Icon name="fas fa-diagram-project" />{a}</li>
                   ))}
                 </ul>
               )}
@@ -160,7 +161,7 @@ export default function Projects({ onOpenCaseStudy }) {
                 <h3 className="project-title">{p.title}</h3>
                 <p className="card-text clamp-3">{p.description}</p>
                 {p.architecture?.[0] && (
-                  <p className="arch-line"><i className="fas fa-diagram-project" aria-hidden="true"></i>{p.architecture[0]}</p>
+                  <p className="arch-line"><Icon name="fas fa-diagram-project" />{p.architecture[0]}</p>
                 )}
                 <Tech items={p.tech} max={4} />
                 <Links p={p} onOpenCaseStudy={onOpenCaseStudy} />

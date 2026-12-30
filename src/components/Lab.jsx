@@ -1,13 +1,14 @@
 // The fun stuff, moved off the main flow: terminal bot, the signed-request
 // API demo, code showcase, toolbox, Spotify and the arcade launcher, behind tabs.
 import { lazy, Suspense, useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Terminal from "./Terminal.jsx";
 import CodeShowcase from "./CodeShowcase.jsx";
 import Toolbox from "./Toolbox.jsx";
 import Spotify from "./Spotify.jsx";
 import { EASE, Magnetic, Reveal, SectionHeader } from "./ui.jsx";
 import { scrollToTarget } from "../lib/scroll.js";
+import Icon from "./Icon.jsx";
 
 // Loaded when its tab is first opened.
 const ApiPlayground = lazy(() => import("./ApiPlayground.jsx"));
@@ -57,14 +58,14 @@ export default function Lab({ onOpenArcade }) {
                   className={"tab" + (tab === t.key ? " is-active" : "")}
                   onClick={() => setTab(t.key)}
                 >
-                  <i className={t.icon} aria-hidden="true"></i>
+                  <Icon name={t.icon} />
                   <span>{t.label}</span>
                 </button>
               ))}
             </div>
             <div className="lab-panel" id="lab-panel" role="tabpanel" aria-labelledby={`lab-tab-${tab}`}>
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={tab}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -74,14 +75,14 @@ export default function Lab({ onOpenArcade }) {
                   <Suspense fallback={<div className="lab-loading" aria-hidden="true"></div>}>
                     <Panel />
                   </Suspense>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </Reveal>
 
           <Reveal className="card spot arcade-card" delay={0.1}>
             <div className="arcade-art" aria-hidden="true">
-              <i className="fas fa-gamepad"></i>
+              <Icon name="fas fa-gamepad" />
             </div>
             <span className="mono-label">Secret arcade</span>
             <h3 className="card-title">Snake, Memory Match & a typing test</h3>
@@ -90,7 +91,7 @@ export default function Lab({ onOpenArcade }) {
             </p>
             <Magnetic>
               <button className="btn btn-primary" onClick={onOpenArcade}>
-                <i className="fas fa-play" aria-hidden="true"></i> Play now
+                <Icon name="fas fa-play" /> Play now
               </button>
             </Magnetic>
           </Reveal>

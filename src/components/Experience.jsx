@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
-import { motion, useScroll } from "motion/react";
+import { m, useScroll } from "motion/react";
 import { experience } from "../data.js";
 import { BeamBorder, Counter, Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 const VISIBLE_DETAILS = 3;
 
@@ -47,14 +48,14 @@ function Job({ job, onOpenCaseStudy }) {
         </header>
         {job.impact?.length > 0 && (
           <dl className="tl-impact">
-            {job.impact.map((m) => (
-              <div className="tl-metric" key={m.label}>
-                <dt className="tl-metric-label">{m.label}</dt>
+            {job.impact.map((metric) => (
+              <div className="tl-metric" key={metric.label}>
+                <dt className="tl-metric-label">{metric.label}</dt>
                 <dd className="tl-metric-value">
-                  {m.text ?? (
+                  {metric.text ?? (
                     <>
-                      {m.prefix}
-                      <Counter to={m.value} suffix={m.suffix || ""} />
+                      {metric.prefix}
+                      <Counter to={metric.value} suffix={metric.suffix || ""} />
                     </>
                   )}
                 </dd>
@@ -66,7 +67,7 @@ function Job({ job, onOpenCaseStudy }) {
         <ul className="tl-details">
           {details.map((d, i) => (
             <li key={i}>
-              <i className={d.icon} aria-hidden="true"></i>
+              <Icon name={d.icon} />
               <span>{d.text}</span>
             </li>
           ))}
@@ -80,12 +81,12 @@ function Job({ job, onOpenCaseStudy }) {
           {hidden > 0 && (
             <button className="text-btn" onClick={() => setOpen(!open)} aria-expanded={open}>
               {open ? "Show less" : `Show ${hidden} more`}
-              <i className={"fas fa-chevron-" + (open ? "up" : "down")} aria-hidden="true"></i>
+              <Icon name={"fas fa-chevron-" + (open ? "up" : "down")} />
             </button>
           )}
           {job.storyKey && (
             <button className="btn btn-ghost btn-sm" onClick={() => onOpenCaseStudy(job.storyKey)}>
-              <i className="fas fa-book-open" aria-hidden="true"></i> Read the build story
+              <Icon name="fas fa-book-open" /> Read the build story
             </button>
           )}
         </div>
@@ -104,7 +105,7 @@ export default function Experience({ onOpenCaseStudy }) {
         <SectionHeader index="03" eyebrow="Experience" title="Where I've been shipping" />
         <div className="timeline" ref={ref}>
           <div className="tl-rail" aria-hidden="true">
-            <motion.span className="tl-rail-fill" style={{ scaleY: scrollYProgress }} />
+            <m.span className="tl-rail-fill" style={{ scaleY: scrollYProgress }} />
           </div>
           {experience.map((job) => (
             <Job job={job} key={job.company} onOpenCaseStudy={onOpenCaseStudy} />

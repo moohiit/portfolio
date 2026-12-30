@@ -17,7 +17,7 @@ const ALIASES = {
   "tailwind css": ["tailwind"],
   "git & github": ["git", "github"],
   razorpay: ["payment gateway"],
-  "cloudflare workers & pages": ["cloudflare workers", "cloudflare pages"],
+  "cloudflare workers & pages": ["cloudflare workers", "cloudflare pages", "durable objects"],
   "prometheus & grafana": ["prometheus", "grafana", "prometheus/grafana"],
   "openapi / swagger": ["openapi", "swagger"],
   "jwt/oauth2 authentication": ["jwt", "jwt auth", "oauth2"],

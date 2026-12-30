@@ -31,6 +31,7 @@ export const statusConfig = {
     { name: "Fluxus Forge", url: "https://fluxusforge.in" },
     { name: "Developer portal", url: "https://developers.fluxusforge.in" },
     { name: "AI Playground", url: "https://aiplayground.mohitpatel.org" },
+    { name: "PrivateChat", url: "https://chat.mohitpatel.org", probe: "https://chat.mohitpatel.org/favicon.ico" },
   ],
 };
 
@@ -48,7 +49,7 @@ export const skillCategories = [
     icon: "fab fa-react",
     items: [
       "React.js", "Next.js", "React Native (Expo)", "HTML5", "CSS3", "JavaScript (ES6+)", "TypeScript", "Redux",
-      "Tailwind CSS", "Bootstrap", "Material UI", "Axios", "React Hook Form",
+      "Tailwind CSS", "React Three Fiber", "Bootstrap", "Material UI", "Axios", "React Hook Form",
       "Responsive Design", "UI/UX Best Practices",
     ],
   },
@@ -59,7 +60,7 @@ export const skillCategories = [
     items: [
       "Node.js", "TypeScript", "Fastify", "Express.js", "PostgreSQL", "MongoDB",
       "Redis", "BullMQ", "Kysely", "Mongoose", "MySQL", "RESTful APIs", "Webhooks & HMAC signing",
-      "Outbox / event-driven design", "Socket.io", "JWT/OAuth2 Authentication", "Zod", "OpenAPI / Swagger", "Java",
+      "Outbox / event-driven design", "Socket.io", "JWT/OAuth2 Authentication", "Web Crypto (E2E encryption)", "Zod", "OpenAPI / Swagger", "Java",
     ],
   },
   {
@@ -173,7 +174,7 @@ export const projects = [
     badge: { text: "Work · Lead engineer", cls: "project-badge--featured" },
     featured: true,
     storyKey: "fluxusForge",
-    image: "/images/fluxusforge.webp",
+    image: "/images/fluxusforge-2026-12.webp",
     description:
       "A multi-tenant, white-label lending platform for NBFCs and fintechs. Every lender gets its own branded site and borrower app, a lender CRM (LOS, LMS, collections), a lending engine and a field-agent app, all from one codebase, with per-tenant domains and databases. Currently in active development; I'm the lead engineer and top contributor.",
     architecture: [
@@ -219,56 +220,76 @@ export const projects = [
     badge: { text: "Featured", cls: "project-badge--featured" },
     featured: true,
     storyKey: "aiPlayground",
-    image: "/images/ai-playground.webp",
+    image: "/images/ai-playground-2026-12.webp",
     description:
-      "A unified platform of seven end-to-end generative AI modules: resume & JD matcher, natural-language SQL sandbox, AI-powered expense tracker (receipt OCR, spending coach, savings goals, bill-split links), streaming Markdown generator, PDF chat with RAG & page-level citations, YouTube Q&A from transcripts, and a real-time content hub.",
+      "Ten GenAI tools in one Next.js app: PDF chat with page citations, natural-language SQL, a resume ↔ JD matcher, YouTube Q&A, a GitHub repo explainer, a web-scraping agent, a voice assistant, an LLM eval harness, a streaming content generator and Splitzy, the AI expense tracker. Visitors get a one-click demo account that is deleted after 24 hours.",
     architecture: [
       "MongoDB Atlas Vector Search powers RAG with page-level citations",
-      "Shared service layer serves both the Next.js web app and Expo mobile app",
+      "One module per tool behind thin API routes; the Expo app calls the same API",
+      "Model fallback and per-user monthly limits keep it inside Gemini's free tier",
     ],
-    tech: ["Next.js 15", "Gemini 2.5", "RAG", "MongoDB Atlas Vector Search", "Streaming", "Expo (React Native)", "Tailwind", "JWT Auth", "Cloudinary", "Zod"],
+    tech: ["Next.js 14", "Gemini 2.5", "RAG", "MongoDB Atlas Vector Search", "Streaming", "Expo (React Native)", "React Three Fiber", "Tailwind", "Zod", "GitHub Actions"],
     demo: "https://aiplayground.mohitpatel.org",
     code: "https://github.com/moohiit/ai-playground",
+  },
+  {
+    title: "PrivateChat — End-to-End Encrypted Chat",
+    categories: ["Full-stack", "Realtime"],
+    badge: { text: "Featured · Security", cls: "project-badge--featured" },
+    featured: true,
+    storyKey: "privateChat",
+    image: "/images/privatechat-2026-12.webp",
+    description:
+      "One-to-one chat where messages, photos, voice notes and files are encrypted in the browser before they are sent, so the servers relay and store only ciphertext. A chat opens only after the other person accepts, each chat has a safety number to compare, and a swapped key is caught and blocked. The demo runs two people side by side next to what the server receives, with no account.",
+    architecture: [
+      "ECDH P-256 and HKDF give each conversation its own AES-256-GCM key, derived on both devices and never sent",
+      "Cloudflare Durable Objects relay each conversation; encrypted media in R2; Turso holds accounts and public keys, never messages",
+      "First-seen keys are pinned and both sides compute a 60-digit safety number from their own local keys",
+    ],
+    tech: ["Next.js 16", "TypeScript", "Web Crypto", "Cloudflare Workers", "Durable Objects", "R2", "Turso (libSQL)", "React Three Fiber", "Tailwind 4"],
+    demo: "https://chat.mohitpatel.org/demo",
+    code: "https://github.com/moohiit/PrivateChat",
   },
   {
     title: "Splitzy — AI Expense Tracker",
     categories: ["GenAI", "Mobile"],
     badge: { text: "Mobile", cls: "project-badge--mobile" },
-    image: "/images/splitzy-feature.webp",
+    image: "/images/splitzy-2026-12.webp",
     description:
-      "React Native (Expo) companion app for the AI Playground expense tracker. Features receipt scanning via Gemini Vision, group expense splits, spending coach chat, savings goals, shareable bill-split links, and offline-capable JWT auth — all synced to the shared backend service layer.",
+      "The AI Playground expense tracker as an Android app. Scan a receipt or a payment screenshot, add an expense by typing or saying it, split a group bill equally, by shares, exact amounts, percentage or receipt item (guests included), settle up, and ask a coach about your own spending. Budgets, goals, recurring bills, push notifications and a fingerprint or face lock.",
     architecture: [
-      "Gemini Vision OCR pipeline extracts line items from receipt photos",
-      "Offline-capable JWT auth with sync to the shared Node.js API",
+      "Gemini vision with schema-constrained output turns a receipt into line items",
+      "Splits are worked out in whole paise, and one test suite checks the web and app copies agree",
     ],
-    tech: ["React Native", "Expo Router", "NativeWind", "Gemini Vision", "JWT Auth", "Node.js API", "MongoDB"],
+    tech: ["React Native", "Expo SDK 58", "Expo Router", "Gemini Vision", "Push notifications", "Node.js API", "MongoDB"],
     playStore: "https://play.google.com/store/apps/details?id=com.moohiit.expensetracker",
     code: "https://github.com/moohiit/ai-playground",
   },
   {
-    title: "ShopEase E-commerce Website",
+    title: "ShopEase — Multi-vendor Marketplace",
     categories: ["Full-stack"],
-    image: "/images/ShopEase.webp",
+    image: "/images/shopease-2026-12.webp",
     description:
-      "An e-commerce platform where users, sellers, and admins can buy, sell, and manage users and products. Admin can manage users, products, categories, and other data. Includes all features for sellers and buyers.",
+      "A MERN marketplace with a storefront, a seller panel and an admin panel: Razorpay (test mode) and cash-on-delivery checkout, returns and refunds, reviews, buyer–seller chat, sales dashboards and PDF invoices. One click signs you in as a shopper, seller or admin, and the sample data resets for the next visitor.",
     architecture: [
-      "Role-based access control for buyer / seller / admin flows",
-      "Razorpay payment gateway with order lifecycle management",
+      "Prices, tax, delivery fee and the amount charged are all worked out on the server",
+      "Role-based access for buyers, sellers and admins; demo accounts mask real customers' details",
     ],
-    tech: ["MongoDB", "Express", "React", "Node.js", "Redux", "Tailwind CSS", "Git", "Payment Gateway (RazorPay)"],
+    tech: ["MongoDB", "Express", "React", "Node.js", "Redux", "Tailwind CSS", "Razorpay", "React Three Fiber", "Resend"],
     demo: "https://shopease.mohitpatel.org/",
     code: "https://github.com/moohiit/e-com-shop",
   },
   {
-    title: "Social Media & Messaging Platform",
-    categories: ["Full-stack"],
-    image: "/images/sastagram.webp",
+    title: "SastaGram — Social Media & Chat",
+    categories: ["Full-stack", "Realtime"],
+    image: "/images/sastagram-2026-12.webp",
     description:
-      "A feature-rich social media platform with real-time messaging, posts, likes, comments, and follow functionality.",
+      "An Instagram-style social app: photo and video posts, 24-hour stories, polls, hashtags and mentions, private accounts, and real-time one-to-one and group chat with typing indicators, seen receipts and reactions. Guests can browse, and one click opens a shared demo account that resets for the next visitor.",
     architecture: [
-      "Socket.io rooms for real-time chat, notifications, and live status",
+      "Socket.io rooms for chat, typing, seen receipts, notifications and online status",
+      "A private account's posts stay private everywhere: feed, comments, saved posts and shared chats",
     ],
-    tech: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Tailwind CSS"],
+    tech: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Cloudinary", "React Three Fiber", "Tailwind CSS"],
     demo: "https://sastagram.mohitpatel.org/",
     code: "https://github.com/moohiit/sastagram",
   },
@@ -420,7 +441,7 @@ export const testimonials = [];
 // ---- NEW: Blog / writing ----
 // The section renders only when dev.to has published articles for this
 // username (or when manualPosts has entries). Article ideas worth writing:
-//   - "How I Built a 7-Module GenAI Platform on the Gemini Free Tier"
+//   - "End-to-end encryption in the browser with Web Crypto and no libraries"
 //   - "Redis Caching Patterns That Made Our APIs 10x Faster"
 //   - "Zero-Downtime Deploys with Nginx + PM2 + GitHub Actions"
 // Published dev.to posts appear automatically (Blog.jsx asks dev.to's API with
@@ -454,14 +475,15 @@ export const toolbox = [
   { icon: "fas fa-rocket", label: "CI/CD", value: "GitHub Actions" },
   { icon: "fas fa-vial", label: "API & testing", value: "Postman · Jest" },
   { icon: "fas fa-robot", label: "AI tooling", value: "Gemini API · MongoDB Atlas Vector Search" },
-  { icon: "fas fa-mobile-alt", label: "Mobile", value: "Expo (React Native) · NativeWind" },
+  { icon: "fas fa-mobile-alt", label: "Mobile", value: "Expo (React Native) · Expo Router" },
+  { icon: "fas fa-cube", label: "3D & motion", value: "React Three Fiber · three.js · Motion" },
 ];
 
 // ---- Case studies ("Read the build story" overlays) ----
 export const caseStudies = {
   aiPlayground: {
     title: "Building the AI Playground",
-    subtitle: "7 GenAI modules, one platform, $0 infrastructure budget",
+    subtitle: "Ten GenAI tools, one platform, $0 infrastructure budget",
     // Animated request-flow diagram shown after the Architecture section.
     // Nodes sit on a 4-column x 3-row grid; each step moves a packet along one
     // edge. fromSide/toSide (l, r, t, b) override the automatic connection sides.
@@ -490,7 +512,7 @@ export const caseStudies = {
     },
     {
       heading: "Architecture",
-      body: "Next.js 15 App Router serves both the UI and API routes — no separate backend to host. Each module (resume matcher, NL-to-SQL, PDF RAG chat, YouTube Q&A, expense tracker, streaming generator) shares a common service layer: JWT auth, Zod validation at every boundary, and a rate-limit wrapper around Gemini calls. The Expo mobile app for the expense tracker consumes the exact same service layer.",
+      body: "Next.js 14 App Router serves both the UI and the API routes, so there is no separate backend to host. Each tool (resume matcher, NL-to-SQL, PDF RAG chat, YouTube Q&A, repo explainer, scraping agent, voice assistant, eval harness, content generator, expense tracker) is one module with its own prompts, schemas and service, and the route handlers only check input and call it. They share JWT auth with revocable sessions, Zod validation at every boundary, per-user monthly limits and one wrapper around Gemini that falls back to the next model when one is busy. The Expo mobile app for the expense tracker calls the same API.",
     },
     {
       heading: "Hard decisions",
@@ -498,12 +520,59 @@ export const caseStudies = {
     },
     {
       heading: "Outcomes",
-      body: "Seven working modules in production at aiplayground.mohitpatel.org, a companion mobile app (Splitzy) live on Google Play, and a codebase that doubles as my reference implementation for prompt design, structured output, and streaming UX.",
+      body: "Ten working tools in production at aiplayground.mohitpatel.org, with a one-click demo account and a 3D home page where each tool is a tile that opens it. The companion app (Splitzy) is live on Google Play. CI runs the type check, the tests and a production build on every push, and the codebase doubles as my reference implementation for prompt design, structured output and streaming UX.",
     },
     ],
     links: [
       { label: "Live Demo", url: "https://aiplayground.mohitpatel.org", primary: true },
       { label: "View Code", url: "https://github.com/moohiit/ai-playground" },
+    ],
+  },
+
+  privateChat: {
+    title: "Building PrivateChat",
+    subtitle: "A chat server that relays messages it cannot read",
+    diagram: {
+      title: "One message, encrypted end to end",
+      nodes: [
+        { id: "alice", label: "Alice's browser", sub: "Web Crypto · IndexedDB", col: 0, row: 1 },
+        { id: "app", label: "Next.js on Vercel", sub: "sign-in · tickets", col: 1, row: 0 },
+        { id: "turso", label: "Turso", sub: "accounts · public keys", col: 2.5, row: 0 },
+        { id: "room", label: "Durable Object room", sub: "relays ciphertext", col: 1.5, row: 1 },
+        { id: "r2", label: "R2", sub: "encrypted media", col: 1.5, row: 2 },
+        { id: "bob", label: "Bob's browser", sub: "same key, derived", col: 3, row: 1 },
+      ],
+      steps: [
+        { from: "alice", to: "app", fromSide: "t", toSide: "l", text: "Alice signs in. The passphrase is checked against an Argon2id hash; her private key stays wrapped and is unlocked only in her browser." },
+        { from: "app", to: "turso", text: "The app reads Bob's public key from Turso. Alice's browser pins it on first use and derives the conversation key: ECDH, then HKDF salted with the conversation id. The key is never sent." },
+        { from: "app", to: "room", text: "A room ticket is issued only after the Worker's lobby confirms that Alice and Bob accepted each other. It is good for ten minutes and one room." },
+        { from: "alice", to: "room", text: "The message is encrypted with AES-256-GCM before it leaves the tab. The room relays the ciphertext, and stores it only if both people switched saving on." },
+        { from: "alice", to: "r2", fromSide: "b", toSide: "l", text: "Photos, voice notes and files are encrypted the same way and uploaded to R2 as bytes the server has no key for." },
+        { from: "room", to: "bob", text: "Bob's browser derives the same key from his private key and Alice's public key and decrypts. If no key was swapped, both see the same 60-digit safety number." },
+      ],
+    },
+    sections: [
+      {
+        heading: "The problem",
+        body: "Most chat apps ask you to trust that the company will not read your messages. I wanted one where the server is a relay rather than a reader: it delivers messages, and keeps them if both people ask, without holding any key that opens them. A person should also be able to check that nobody swapped a key in the middle.",
+      },
+      {
+        heading: "Architecture",
+        body: "Next.js 16 on Vercel serves the pages and the sign-in, key and ticket routes. A Cloudflare Worker with two Durable Object classes does the realtime work: a lobby for presence, chat requests and the conversation list, and one room per conversation. Encrypted media goes to R2. Turso keeps accounts, public keys, Argon2id passphrase hashes and encrypted key backups, and no messages. All cryptography runs in the browser with Web Crypto (ECDH P-256, HKDF-SHA256, AES-256-GCM, PBKDF2) and no crypto libraries. A push to main deploys the site on Vercel and the Worker through Cloudflare Workers Builds.",
+      },
+      {
+        heading: "Hard decisions",
+        body: "Keys you can check: the first key seen for a contact is pinned, a changed key blocks the chat until it is accepted, and both sides compute the safety number from their own local copy of their key, so a lying server cannot make the numbers match. Consent on the server: no ticket is issued until both people have accepted each other. Accounts have no email, so there is no reset link; sign-up gives a recovery code that unlocks a second encrypted copy of the private key and never leaves the browser. Saving is per chat and off by default, and only the newest 500 saved messages are kept.",
+      },
+      {
+        heading: "Where it stands",
+        body: "Live at chat.mohitpatel.org, with a demo page that runs Alice and Bob in one tab next to what the server receives, including a button that swaps a key so you can watch the warning appear. The limits are written down in SECURITY.md: the server sees the passphrase at sign-in (the planned fix splits it in the browser into a login secret and a key-wrapping secret), there is no forward secrecy yet, and metadata such as who talks to whom is visible. It has not had an independent security review.",
+      },
+    ],
+    links: [
+      { label: "Try the demo", url: "https://chat.mohitpatel.org/demo", primary: true },
+      { label: "Security model", url: "https://github.com/moohiit/PrivateChat/blob/main/SECURITY.md" },
+      { label: "View Code", url: "https://github.com/moohiit/PrivateChat" },
     ],
   },
 
@@ -776,16 +845,22 @@ export const botResponses = {
     "<span class='terminal-highlight'>★ Quikkred Collect</span> — field-collections app on Google Play (10K+ installs, 4.6★)",
     "   Tech: Fastify, MongoDB, React Native (Expo)",
     "",
-    "<span class='terminal-highlight'>1. ShopEase</span> — Full e-commerce platform with Razorpay payments, admin dashboard",
-    "   Tech: React, Node.js, Express, MongoDB, Redux, Tailwind",
+    "<span class='terminal-highlight'>1. AI Playground</span> — ten GenAI tools in one app: PDF chat with citations, NL-to-SQL, resume matcher and more",
+    "   Tech: Next.js, Gemini, MongoDB Atlas Vector Search",
     "",
-    "<span class='terminal-highlight'>2. AI Interview Prep</span> — AI-powered question generator with voice responses",
-    "   Tech: Next.js, Node.js, Express, MongoDB",
+    "<span class='terminal-highlight'>2. PrivateChat</span> — end-to-end encrypted chat; the server relays ciphertext it cannot read",
+    "   Tech: Next.js, Web Crypto, Cloudflare Durable Objects, Turso",
     "",
-    "<span class='terminal-highlight'>3. SastaGram</span> — Social media with real-time chat, follow system, notifications",
-    "   Tech: MERN, Socket.io, Tailwind CSS",
+    "<span class='terminal-highlight'>3. Splitzy</span> — AI expense tracker on Google Play: receipt scanning, group splits, voice entry",
+    "   Tech: React Native (Expo), Gemini Vision",
     "",
-    "<span class='terminal-highlight'>4. Watchman System</span> — Campus security & visitor tracking system",
+    "<span class='terminal-highlight'>4. ShopEase</span> — multi-vendor marketplace with Razorpay checkout and shopper, seller and admin demos",
+    "   Tech: React, Node.js, Express, MongoDB, Redux",
+    "",
+    "<span class='terminal-highlight'>5. SastaGram</span> — social app with stories, polls and real-time chat",
+    "   Tech: MERN, Socket.io, Cloudinary",
+    "",
+    "<span class='terminal-highlight'>6. Watchman System</span> — Campus security & visitor tracking system",
     "   Tech: PHP, Apache, MySQL",
   ],
   contact: [

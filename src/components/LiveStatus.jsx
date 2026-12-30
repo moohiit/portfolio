@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { statusConfig } from "../data.js";
 import { hostOf, probe, uptimeRobot } from "../lib/status.js";
+import Icon from "./Icon.jsx";
 
 const initial = () =>
   statusConfig.services.map((s) => ({ ...s, host: hostOf(s.url), state: "checking", ms: null, uptime: null }));
@@ -88,7 +89,7 @@ export default function LiveStatus({ status }) {
           aria-label="Check again"
           title="Check again"
         >
-          <i className={"fas fa-rotate" + (checking ? " fa-spin" : "")} aria-hidden="true"></i>
+          <Icon name={"fas fa-rotate" + (checking ? " fa-spin" : "")} />
         </button>
       </div>
       <ul className="status-list">

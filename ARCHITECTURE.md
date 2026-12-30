@@ -12,8 +12,9 @@ This portfolio is a deliberately **serverless static site** — there is no back
 
 | Layer | Choice | Why |
 |---|---|---|
-| Build | Vite 5 + React 18 | Static output, fast builds, no SSR needed for a single page |
-| Motion | Motion (Framer Motion) + Lenis | Declarative scroll/entrance animations; smooth scrolling that keeps native scroll position |
+| Build | Vite 8 + React 19 | Static output, fast builds, no SSR needed for a single page; React in its own long-cached chunk |
+| Motion | Motion + Lenis | Declarative scroll/entrance animations through `m` components; `LazyMotion` loads the animation features after first paint; smooth scrolling that keeps native scroll position |
+| Icons | Lucide + Font Awesome Free brands, inline SVG | `Icon.jsx` maps the old Font Awesome class names to SVGs, so `data.js` is unchanged and no icon font or CDN stylesheet blocks the first paint |
 | WebGL | OGL (dynamic `import()`) | ~25 KB shader renderer for the hero, loaded after first paint |
 | Styling | Token-based CSS (`src/styles/theme.css`) | Every colour is a CSS variable; the light theme only redefines tokens |
 | Content | Single `src/data.js` | Every string on the site lives in one editable file |

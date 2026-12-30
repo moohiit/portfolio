@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { botResponses, fuzzyMatch } from "../data.js";
+import Icon from "./Icon.jsx";
 
 const CHIPS = ["whoami", "skills", "experience", "education", "projects", "contact", "hobbies", "help"];
 
@@ -123,7 +124,7 @@ export default function Terminal() {
                 aria-label="Clear terminal output"
                 onClick={() => processCommand("clear")}
               >
-                <i className="fas fa-trash-alt"></i>
+                <Icon name="fas fa-trash-alt" />
               </button>
             </div>
           </div>

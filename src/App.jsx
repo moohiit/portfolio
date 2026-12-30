@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "motion/react";
+import { AnimatePresence, LazyMotion, MotionConfig, m, useScroll, useSpring } from "motion/react";
 import Preloader from "./components/Preloader.jsx";
 import Header from "./components/Header.jsx";
 import Hero from "./components/Hero.jsx";
@@ -20,8 +20,10 @@ import CaseStudy from "./components/CaseStudy.jsx";
 import CommandPalette from "./components/CommandPalette.jsx";
 import Ambient from "./components/Ambient.jsx";
 import { initSmoothScroll, lockScroll, scrollToTarget } from "./lib/scroll.js";
+import Icon from "./components/Icon.jsx";
 
 const Arcade = lazy(() => import("./components/Arcade.jsx"));
+const loadMotionFeatures = () => import("./lib/motionFeatures.js").then((mod) => mod.default);
 
 function readTheme() {
   try {
@@ -156,9 +158,10 @@ export default function App() {
   }, [overlayOpen]);
 
   return (
+    <LazyMotion features={loadMotionFeatures} strict>
     <MotionConfig reducedMotion="user">
       <Preloader />
-      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
+      <m.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <Ambient section={activeSection} />
       <div className="page-noise" aria-hidden="true"></div>
 
@@ -212,8 +215,9 @@ export default function App() {
         onClick={() => scrollToTarget(0)}
         tabIndex={showTop ? 0 : -1}
       >
-        <i className="fas fa-arrow-up" aria-hidden="true"></i>
+        <Icon name="fas fa-arrow-up" />
       </button>
     </MotionConfig>
+    </LazyMotion>
   );
 }

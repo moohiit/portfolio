@@ -1,6 +1,7 @@
 import { education } from "../data.js";
 import Certificates from "./Certificates.jsx";
 import { Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 // Education + certificates, merged into one "Credentials" section.
 export default function Education() {
@@ -11,7 +12,7 @@ export default function Education() {
         <div className="edu-grid" id="education">
           {education.map((ed, i) => (
             <Reveal className="card spot edu-card" key={ed.degree} delay={i * 0.08}>
-              <span className="icon-tile"><i className="fas fa-graduation-cap" aria-hidden="true"></i></span>
+              <span className="icon-tile"><Icon name="fas fa-graduation-cap" /></span>
               <div>
                 <h3 className="card-title">{ed.degree}</h3>
                 <p className="card-text">{ed.school}</p>

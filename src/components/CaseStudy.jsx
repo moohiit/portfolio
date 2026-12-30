@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { caseStudies } from "../data.js";
 import { EASE } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 // Only needed once a build story is opened, so it ships as its own chunk.
 const FlowDiagram = lazy(() => import("./FlowDiagram.jsx"));
@@ -26,7 +27,7 @@ export default function CaseStudy({ studyKey, onClose }) {
   if (!study) return null;
 
   return (
-    <motion.div
+    <m.div
       className="modal-overlay"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       initial={{ opacity: 0 }}
@@ -34,7 +35,7 @@ export default function CaseStudy({ studyKey, onClose }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
     >
-      <motion.div
+      <m.div
         className="modal casestudy"
         role="dialog"
         aria-modal="true"
@@ -46,14 +47,14 @@ export default function CaseStudy({ studyKey, onClose }) {
         transition={{ duration: 0.45, ease: EASE }}
       >
         <button className="icon-btn modal-close" onClick={onClose} aria-label="Close case study" ref={closeRef}>
-          <i className="fas fa-xmark" aria-hidden="true"></i>
+          <Icon name="fas fa-xmark" />
         </button>
         <span className="mono-label">Build story</span>
         <h2 className="casestudy-title" id="casestudy-title">{study.title}</h2>
         <p className="casestudy-subtitle">{study.subtitle}</p>
 
         {study.sections.map((s, i) => (
-          <motion.div
+          <m.div
             className="casestudy-section"
             key={s.heading}
             initial={{ opacity: 0, y: 16 }}
@@ -68,7 +69,7 @@ export default function CaseStudy({ studyKey, onClose }) {
                 <FlowDiagram diagram={study.diagram} />
               </Suspense>
             )}
-          </motion.div>
+          </m.div>
         ))}
 
         <div className="casestudy-links">
@@ -80,11 +81,11 @@ export default function CaseStudy({ studyKey, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {l.label} <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              {l.label} <Icon name="fas fa-arrow-up-right-from-square" />
             </a>
           ))}
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

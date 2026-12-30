@@ -3,6 +3,7 @@
 // automatically while the diagram is on screen, or can be stepped by hand.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "motion/react";
+import Icon from "./Icon.jsx";
 
 // Nodes are placed on a grid: col 0-3 (fractions allowed), row 0-2.
 const NODE_W = 148;
@@ -138,7 +139,7 @@ export default function FlowDiagram({ diagram }) {
   return (
     <figure className="flow" ref={rootRef}>
       <figcaption className="flow-head">
-        <span className="mono-label"><i className="fas fa-diagram-project" aria-hidden="true"></i>Request flow</span>
+        <span className="mono-label"><Icon name="fas fa-diagram-project" />Request flow</span>
         <span className="flow-title">{title}</span>
       </figcaption>
 
@@ -181,7 +182,7 @@ export default function FlowDiagram({ diagram }) {
 
       <div className="flow-controls">
         <button type="button" className="icon-btn icon-btn--sm" onClick={() => go(step - 1)} aria-label="Previous step">
-          <i className="fas fa-chevron-left" aria-hidden="true"></i>
+          <Icon name="fas fa-chevron-left" />
         </button>
         <button
           type="button"
@@ -190,10 +191,10 @@ export default function FlowDiagram({ diagram }) {
           aria-label={playing ? "Pause" : "Play"}
           disabled={reduced}
         >
-          <i className={"fas " + (playing && !reduced ? "fa-pause" : "fa-play")} aria-hidden="true"></i>
+          <Icon name={"fas " + (playing && !reduced ? "fa-pause" : "fa-play")} />
         </button>
         <button type="button" className="icon-btn icon-btn--sm" onClick={() => go(step + 1)} aria-label="Next step">
-          <i className="fas fa-chevron-right" aria-hidden="true"></i>
+          <Icon name="fas fa-chevron-right" />
         </button>
         <div className="flow-dots">
           {steps.map((s, i) => (
