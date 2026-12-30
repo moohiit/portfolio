@@ -8,7 +8,7 @@ Built as a fully static, serverless React app: no backend server, deployable to 
 
 1. **Hero** — WebGL shader background over a perspective grid floor, display-type name reveal, typewriter roles, and a "live console" card (experience stats, what's being built now, and live reachability and latency for the products, probed from the visitor's browser)
 2. **What I Do** — full-stack apps, AI integrations, mobile apps, API design & DevOps
-3. **Selected Work** — Fluxus Forge and AI Playground (featured), Quikkred Collect, the Quikkred API, Splitzy, ShopEase, PrepAI, SastaGram and Watchman, with category filters and build-story case studies that include an animated request-flow diagram
+3. **Selected Work** — Fluxus Forge, AI Playground and PrivateChat (featured), Quikkred Collect, the Quikkred API, Splitzy, ShopEase, SastaGram and Watchman, with category filters and build-story case studies that include an animated request-flow diagram
 4. **Experience** — Quikkred (Backend Developer, current) · Life Layer Health Solutions · Ducat Academy, on a scroll-drawn timeline with impact numbers per role
 5. **Impact** — Splitzy on Play Store, live products, 10x API performance, certifications
 6. **Skills** — skill cards with usage counted from the projects and jobs on the page (no self-rated percentages)
