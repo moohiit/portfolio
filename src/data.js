@@ -174,7 +174,7 @@ export const projects = [
     badge: { text: "Work · Lead engineer", cls: "project-badge--featured" },
     featured: true,
     storyKey: "fluxusForge",
-    image: "/images/fluxusforge.webp",
+    image: "/images/fluxusforge-2026-12.webp",
     description:
       "A multi-tenant, white-label lending platform for NBFCs and fintechs. Every lender gets its own branded site and borrower app, a lender CRM (LOS, LMS, collections), a lending engine and a field-agent app, all from one codebase, with per-tenant domains and databases. Currently in active development; I'm the lead engineer and top contributor.",
     architecture: [
