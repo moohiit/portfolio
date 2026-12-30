@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon.jsx";
+import { iconMarkup } from "./arcadeIcons.js";
 
 // The arcade games are canvas/DOM-driven and ported imperatively from the
 // original site; each game's effect owns its listeners and cleans them up.
@@ -194,7 +196,7 @@ export default function Arcade({ open, onClose }) {
               <div class="memory-card-inner">
                 <div class="memory-card-front">?</div>
                 <div class="memory-card-back">
-                  <i class="${card.icon}" style="color:${card.color}"></i>
+                  ${iconMarkup(card.icon, card.color)}
                 </div>
               </div>
             </div>
@@ -381,9 +383,9 @@ export default function Arcade({ open, onClose }) {
     <div className={"arcade-overlay" + (open ? " open" : "")}>
       <div className="arcade-modal" data-lenis-prevent>
         <div className="arcade-header">
-          <h2 className="arcade-title"><i className="fas fa-gamepad"></i> Secret Arcade</h2>
+          <h2 className="arcade-title"><Icon name="fas fa-gamepad" /> Secret Arcade</h2>
           <p className="arcade-hint">You found it! Press <kbd>Ctrl+G</kbd> or click X to close</p>
-          <button className="arcade-close" onClick={onClose}><i className="fas fa-times"></i></button>
+          <button className="arcade-close" onClick={onClose}><Icon name="fas fa-times" /></button>
         </div>
 
         <div className="arcade-menu" style={{ display: game ? "none" : "grid" }}>
@@ -402,7 +404,7 @@ export default function Arcade({ open, onClose }) {
 
         <div className="arcade-game-area" style={{ display: game ? "block" : "none" }}>
           <button className="arcade-back-btn" onClick={() => setGame(null)}>
-            <i className="fas fa-arrow-left"></i> Back
+            <Icon name="fas fa-arrow-left" /> Back
           </button>
           <canvas
             ref={canvasRef}

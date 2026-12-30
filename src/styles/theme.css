@@ -135,6 +135,22 @@ html.lenis body { height: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
 html.scroll-locked { overflow: hidden; }
 
+/* Inline SVG icons (Icon.jsx). The SVG is 1em and uses currentColor, so the
+   font-size and color rules written for the old icon font still apply. */
+.ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  line-height: 1;
+  height: 1em; /* like the icon font: never stretched by a flex parent */
+  font-style: normal;
+  vertical-align: -0.125em;
+}
+.ico > svg { display: block; width: 1em; height: 1em; flex: none; }
+.ico-spin > svg { animation: ico-spin 0.9s linear infinite; }
+@keyframes ico-spin { to { transform: rotate(360deg); } }
+
 body {
   font-family: var(--font-sans);
   font-size: 16px;

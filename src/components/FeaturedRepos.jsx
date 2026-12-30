@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { fetchRepos, GITHUB_USERNAME } from "../lib/github.js";
+import Icon from "./Icon.jsx";
 
 const LANG_COLORS = {
   JavaScript: "#f7df1e", TypeScript: "#3178c6", HTML: "#e34c26", CSS: "#563d7c",
@@ -47,7 +48,7 @@ export default function FeaturedRepos() {
               rel="noopener noreferrer"
             >
               <div className="repo-card-header">
-                <i className="far fa-folder-open"></i>
+                <Icon name="far fa-folder-open" />
                 <h3 className="repo-name">{repo.name}</h3>
               </div>
               <p className="repo-desc">{repo.description || "No description provided."}</p>
@@ -61,8 +62,8 @@ export default function FeaturedRepos() {
                     {repo.language}
                   </span>
                 )}
-                <span><i className="far fa-star"></i> {repo.stargazers_count}</span>
-                <span><i className="fas fa-code-branch"></i> {repo.forks_count}</span>
+                <span><Icon name="far fa-star" /> {repo.stargazers_count}</span>
+                <span><Icon name="fas fa-code-branch" /> {repo.forks_count}</span>
               </div>
             </a>
           ))}
@@ -70,7 +71,7 @@ export default function FeaturedRepos() {
 
         <div className="repos-more">
           <a href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-            <i className="fab fa-github"></i> View All Repositories
+            <Icon name="fab fa-github" /> View All Repositories
           </a>
         </div>
     </div>

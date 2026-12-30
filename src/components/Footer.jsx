@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { NAV_LINKS } from "./Header.jsx";
 import { SOCIALS } from "./Hero.jsx";
+import Icon from "./Icon.jsx";
 
 export default function Footer() {
   const [visitors, setVisitors] = useState("…");
@@ -25,7 +26,7 @@ export default function Footer() {
             <div className="social-row">
               {SOCIALS.map((s) => (
                 <a key={s.label} href={s.href} className="social-btn" aria-label={s.label} title={s.label} target="_blank" rel="noopener noreferrer">
-                  <i className={s.icon} aria-hidden="true"></i>
+                  <Icon name={s.icon} />
                 </a>
               ))}
             </div>
@@ -54,7 +55,7 @@ export default function Footer() {
             <span className="pulse-dot"></span> {visitors} visitors
           </span>
           <a href="#top" className="text-link">
-            Back to top <i className="fas fa-arrow-up" aria-hidden="true"></i>
+            Back to top <Icon name="fas fa-arrow-up" />
           </a>
         </div>
       </div>

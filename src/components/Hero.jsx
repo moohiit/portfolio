@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { roles, currentlyBuilding, stats } from "../data.js";
 import HeroCanvas from "./HeroCanvas.jsx";
 import LiveStatus, { useLiveStatus } from "./LiveStatus.jsx";
 import { HERO_DELAY } from "./Preloader.jsx";
 import { BeamBorder, Counter, EASE, Magnetic } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 const TAGS = ["Fintech APIs", "GenAI", "DevOps", "Mobile"];
 
@@ -53,14 +54,14 @@ function DisplayName({ lines }) {
             const i = n++;
             return (
               <span className="split-word" key={i}>
-                <motion.span
+                <m.span
                   className="split-inner"
                   initial={{ y: "110%" }}
                   animate={{ y: "0%" }}
                   transition={{ duration: 1, ease: EASE, delay: HERO_DELAY + i * 0.045 }}
                 >
                   {ch}
-                </motion.span>
+                </m.span>
               </span>
             );
           })}
@@ -92,7 +93,7 @@ function Console({ building }) {
   };
 
   return (
-    <motion.div
+    <m.div
       className="console-wrap"
       initial={{ opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
@@ -100,7 +101,7 @@ function Console({ building }) {
       onPointerMove={onMove}
       onPointerLeave={reset}
     >
-      <motion.div className="console glass" style={{ rotateX, rotateY }}>
+      <m.div className="console glass" style={{ rotateX, rotateY }}>
         <BeamBorder />
         <div className="console-bar">
           <span className="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -133,7 +134,7 @@ function Console({ building }) {
         <a className="console-building" href={building.link} target="_blank" rel="noopener noreferrer">
           <div className="console-building-top">
             <span className="mono-label"><span className="pulse-dot pulse-dot--violet"></span>Currently building</span>
-            <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <Icon name="fas fa-arrow-up-right-from-square" />
           </div>
           <div className="console-building-name">{building.name}</div>
           <div className="console-building-desc">{building.desc}</div>
@@ -145,8 +146,8 @@ function Console({ building }) {
         </a>
 
         <LiveStatus status={status} />
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -176,7 +177,7 @@ export default function Hero({ theme }) {
       <div className="container hero-inner">
         <div className="hero-copy">
           {/* Phones/tablets only: on desktop the photo lives in the console card. */}
-          <motion.div
+          <m.div
             className="hero-avatar"
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -191,54 +192,54 @@ export default function Hero({ theme }) {
               fetchpriority="high"
             />
             <span className="hero-avatar-badge" aria-hidden="true">
-              <i className="fas fa-code"></i>
+              <Icon name="fas fa-code" />
             </span>
-          </motion.div>
+          </m.div>
 
-          <motion.a href="#experience" className="status-chip" {...fade(0)}>
+          <m.a href="#experience" className="status-chip" {...fade(0)}>
             <span className="pulse-dot"></span>
             Shipping fintech APIs at Quikkred
-            <i className="fas fa-arrow-right" aria-hidden="true"></i>
-          </motion.a>
+            <Icon name="fas fa-arrow-right" />
+          </m.a>
 
           <DisplayName lines={["Mohit", "Patel"]} />
 
-          <motion.div className="hero-role" {...fade(0.35)}>
+          <m.div className="hero-role" {...fade(0.35)}>
             <span className="hero-role-prompt">&gt;</span>
             <span>{role}</span>
             <span className="caret" aria-hidden="true"></span>
-          </motion.div>
+          </m.div>
 
-          <motion.p className="hero-desc" {...fade(0.45)}>
+          <m.p className="hero-desc" {...fade(0.45)}>
             Backend Developer at <strong>Quikkred</strong>, leading development of the{" "}
             <strong>Fluxus Forge</strong> multi-tenant lending cloud, and building the APIs behind two fintech apps
             with <strong>10K+ installs</strong> on Google Play.
-          </motion.p>
+          </m.p>
 
-          <motion.div className="hero-ctas" {...fade(0.55)}>
+          <m.div className="hero-ctas" {...fade(0.55)}>
             <Magnetic>
               <a href="#projects" className="btn btn-primary btn-lg">
-                View my work <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                View my work <Icon name="fas fa-arrow-right" />
               </a>
             </Magnetic>
             <Magnetic>
               <a href="#contact" className="btn btn-ghost btn-lg">Get in touch</a>
             </Magnetic>
-          </motion.div>
+          </m.div>
 
-          <motion.ul className="hero-tags" {...fade(0.65)} aria-label="Focus areas">
+          <m.ul className="hero-tags" {...fade(0.65)} aria-label="Focus areas">
             {TAGS.map((t) => (
               <li key={t}>[ {t} ]</li>
             ))}
-          </motion.ul>
+          </m.ul>
 
-          <motion.div className="social-row" {...fade(0.75)}>
+          <m.div className="social-row" {...fade(0.75)}>
             {SOCIALS.map((s) => (
               <a key={s.label} href={s.href} className="social-btn" aria-label={s.label} title={s.label} target="_blank" rel="noopener noreferrer">
-                <i className={s.icon} aria-hidden="true"></i>
+                <Icon name={s.icon} />
               </a>
             ))}
-          </motion.div>
+          </m.div>
         </div>
 
         <Console building={building} />

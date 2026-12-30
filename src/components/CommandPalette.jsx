@@ -1,10 +1,11 @@
 // ⌘K / Ctrl+K command palette: jump to sections, open projects, run actions.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { projects } from "../data.js";
 import { NAV_LINKS, countResumeDownload } from "./Header.jsx";
 import { EASE } from "./ui.jsx";
 import { scrollToTarget } from "../lib/scroll.js";
+import Icon from "./Icon.jsx";
 
 const EMAIL = "mohitpatel.inbox@gmail.com";
 
@@ -109,7 +110,7 @@ export default function CommandPalette({ onClose, ...ctx }) {
 
   let lastGroup = null;
   return (
-    <motion.div
+    <m.div
       className="palette-overlay"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
       initial={{ opacity: 0 }}
@@ -117,7 +118,7 @@ export default function CommandPalette({ onClose, ...ctx }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <motion.div
+      <m.div
         className="palette"
         role="dialog"
         aria-modal="true"
@@ -128,7 +129,7 @@ export default function CommandPalette({ onClose, ...ctx }) {
         transition={{ duration: 0.28, ease: EASE }}
       >
         <div className="palette-search">
-          <i className="fas fa-magnifying-glass" aria-hidden="true"></i>
+          <Icon name="fas fa-magnifying-glass" />
           <input
             ref={inputRef}
             value={query}
@@ -160,9 +161,9 @@ export default function CommandPalette({ onClose, ...ctx }) {
                   onMouseMove={() => setIndex(i)}
                   onClick={() => run(cmd)}
                 >
-                  <i className={cmd.icon} aria-hidden="true"></i>
+                  <Icon name={cmd.icon} />
                   <span>{cmd.keep && copied ? "Copied!" : cmd.label}</span>
-                  {i === index && <i className="fas fa-arrow-turn-down palette-enter" aria-hidden="true"></i>}
+                  {i === index && <Icon name="fas fa-arrow-turn-down palette-enter" />}
                 </div>
               </li>
             );
@@ -173,7 +174,7 @@ export default function CommandPalette({ onClose, ...ctx }) {
           <span><kbd>↵</kbd> select</span>
           <span><kbd>Esc</kbd> close</span>
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 }

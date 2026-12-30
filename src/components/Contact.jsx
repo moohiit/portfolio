@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Magnetic, Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const OWNER_EMAIL = "mohitpatel.inbox@gmail.com";
@@ -96,25 +97,25 @@ export default function Contact() {
               <span className="mono-label">Email</span>
               <a href={`mailto:${OWNER_EMAIL}`} className="contact-email-link">{OWNER_EMAIL}</a>
               <button type="button" className="btn btn-ghost btn-sm" onClick={copyEmail}>
-                <i className={copied ? "fas fa-check" : "fas fa-copy"} aria-hidden="true"></i> {copied ? "Copied" : "Copy"}
+                <Icon name={copied ? "fas fa-check" : "fas fa-copy"} /> {copied ? "Copied" : "Copy"}
               </button>
             </div>
 
             <ul className="contact-list">
               <li>
-                <span className="icon-tile icon-tile--sm"><i className="fas fa-phone" aria-hidden="true"></i></span>
+                <span className="icon-tile icon-tile--sm"><Icon name="fas fa-phone" /></span>
                 <a href="tel:+917060993826">+91 70609 93826</a>
               </li>
               <li>
-                <span className="icon-tile icon-tile--sm"><i className="fab fa-whatsapp" aria-hidden="true"></i></span>
+                <span className="icon-tile icon-tile--sm"><Icon name="fab fa-whatsapp" /></span>
                 <a href="https://wa.me/+917060993826" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
               </li>
               <li>
-                <span className="icon-tile icon-tile--sm"><i className="fas fa-location-dot" aria-hidden="true"></i></span>
+                <span className="icon-tile icon-tile--sm"><Icon name="fas fa-location-dot" /></span>
                 <span>Delhi, India</span>
               </li>
               <li>
-                <span className="icon-tile icon-tile--sm"><i className="fab fa-linkedin-in" aria-hidden="true"></i></span>
+                <span className="icon-tile icon-tile--sm"><Icon name="fab fa-linkedin-in" /></span>
                 <a href="https://www.linkedin.com/in/moohiitpatel/" target="_blank" rel="noopener noreferrer">linkedin.com/in/moohiitpatel</a>
               </li>
             </ul>
@@ -166,7 +167,7 @@ export default function Contact() {
               <Magnetic strength={0.2}>
                 <button type="submit" className="btn btn-primary btn-lg" aria-disabled={sending} aria-busy={sending}>
                   {sending ? "Sending…" : "Send message"}
-                  <i className={sending ? "fas fa-circle-notch fa-spin" : "fas fa-paper-plane"} aria-hidden="true"></i>
+                  <Icon name={sending ? "fas fa-circle-notch fa-spin" : "fas fa-paper-plane"} />
                 </button>
               </Magnetic>
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { EASE } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 export const NAV_LINKS = [
   ["#projects", "Work"],
@@ -65,7 +66,7 @@ export default function Header({ theme, onToggleTheme, onOpenPalette, active }) 
             return (
               <a key={href} href={href} className={isActive ? "is-active" : undefined} aria-current={isActive ? "true" : undefined}>
                 {isActive && (
-                  <motion.span className="nav-highlight" layoutId="nav-highlight" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  <m.span className="nav-highlight" layoutId="nav-highlight" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
                 )}
                 <span className="nav-label">{label}</span>
               </a>
@@ -75,14 +76,14 @@ export default function Header({ theme, onToggleTheme, onOpenPalette, active }) 
 
         <div className="header-actions">
           <button className="kbd-btn" onClick={onOpenPalette} aria-label="Open command palette">
-            <i className="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <Icon name="fas fa-magnifying-glass" />
             <kbd>{IS_MAC ? "⌘" : "Ctrl"} K</kbd>
           </button>
           <button className="icon-btn" onClick={onToggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title="Toggle theme">
-            <i className={theme === "light" ? "fas fa-moon" : "fas fa-sun"} aria-hidden="true"></i>
+            <Icon name={theme === "light" ? "fas fa-moon" : "fas fa-sun"} />
           </button>
           <a className="btn btn-primary btn-sm resume-btn" href="/files/MohitPatelResume.pdf" download="Mohit_Patel_Resume.pdf" onClick={onResumeClick}>
-            <i className="fas fa-arrow-down" aria-hidden="true"></i> Resume
+            <Icon name="fas fa-arrow-down" /> Resume
             {dlCount && (
               <span className="resume-count" title="Total downloads">
                 {dlCount}
@@ -104,7 +105,7 @@ export default function Header({ theme, onToggleTheme, onOpenPalette, active }) 
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav
+          <m.nav
             id="mobile-menu"
             className="mobile-menu"
             aria-label="Mobile"
@@ -114,7 +115,7 @@ export default function Header({ theme, onToggleTheme, onOpenPalette, active }) 
             transition={{ duration: 0.35, ease: EASE }}
           >
             {NAV_LINKS.map(([href, label], i) => (
-              <motion.a
+              <m.a
                 key={href}
                 href={href}
                 onClick={() => setMenuOpen(false)}
@@ -124,12 +125,12 @@ export default function Header({ theme, onToggleTheme, onOpenPalette, active }) 
               >
                 <span className="mobile-index">{String(i + 1).padStart(2, "0")}</span>
                 {label}
-              </motion.a>
+              </m.a>
             ))}
             <a className="btn btn-primary" href="/files/MohitPatelResume.pdf" download="Mohit_Patel_Resume.pdf" onClick={onResumeClick}>
-              <i className="fas fa-arrow-down" aria-hidden="true"></i> Download resume
+              <Icon name="fas fa-arrow-down" /> Download resume
             </a>
-          </motion.nav>
+          </m.nav>
         )}
       </AnimatePresence>
     </header>

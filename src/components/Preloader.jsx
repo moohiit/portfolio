@@ -2,7 +2,7 @@
 // The page renders underneath it, so it never delays content from loading;
 // reduced-motion visitors and repeat visits skip it completely.
 import { useEffect, useState } from "react";
-import { AnimatePresence, animate, motion } from "motion/react";
+import { AnimatePresence, animate, m } from "motion/react";
 import { REDUCED_MOTION } from "../lib/scroll.js";
 
 const KEY = "intro-seen";
@@ -45,7 +45,7 @@ export default function Preloader() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
+        <m.div
           className="preloader"
           aria-hidden="true"
           exit={{ y: "-100%", transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } }}
@@ -57,7 +57,7 @@ export default function Preloader() {
           <div className="preloader-bar">
             <span style={{ transform: `scaleX(${count / 100})` }}></span>
           </div>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

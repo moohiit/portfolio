@@ -23,8 +23,9 @@ The Testimonials section stays hidden until real recommendations are added in `s
 
 ## Tech Stack
 
-- **React 18** + **Vite 5** — static build, no SSR needed
-- **Motion** (Framer Motion) — scroll reveals, split-text headings, layout animations, modals
+- **React 19** + **Vite 8** — static build, no SSR needed; React ships as its own file so content updates don't re-download it
+- **Motion** — scroll reveals, split-text headings, layout animations, modals; its animation features load just after first paint (`LazyMotion`)
+- **Lucide** icons and Font Awesome Free brand logos as inline SVG (`src/components/Icon.jsx`), with no icon font to download
 - **Lenis** — smooth scrolling
 - **OGL** — the hero's WebGL shader (lazy-loaded)
 - Token-based CSS design system in `src/styles/theme.css` — no CSS framework; light mode only redefines tokens

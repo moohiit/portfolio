@@ -1,5 +1,6 @@
 import { services } from "../data.js";
 import { Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 export default function Services() {
   return (
@@ -15,7 +16,7 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal className="card spot service-card" key={s.title} delay={i * 0.08}>
               <div className="service-top">
-                <span className="icon-tile"><i className={s.icon} aria-hidden="true"></i></span>
+                <span className="icon-tile"><Icon name={s.icon} /></span>
                 <span className="card-index">{String(i + 1).padStart(2, "0")}</span>
               </div>
               <h3 className="card-title">{s.title}</h3>

@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { experience, projects, skillCategories } from "../data.js";
 import { categoryUsage } from "../lib/skills.js";
 import { EASE, Reveal, SectionHeader } from "./ui.jsx";
+import Icon from "./Icon.jsx";
 
 const VISIBLE = 8;
 
@@ -19,7 +20,7 @@ function SkillCard({ cat, delay }) {
   return (
     <Reveal className={`card spot skill-card skill-card--${cat.key}`} delay={delay}>
       <div className="skill-head">
-        <span className="icon-tile"><i className={cat.icon} aria-hidden="true"></i></span>
+        <span className="icon-tile"><Icon name={cat.icon} /></span>
         <h3 className="card-title">{cat.title}</h3>
         <span className="skill-value">
           {usage.projectCount}/{projects.length} projects
@@ -29,7 +30,7 @@ function SkillCard({ cat, delay }) {
       <div className="usage">
         <ol className="usage-bar" aria-label={`Used in ${usage.projectCount} of ${projects.length} projects`}>
           {usage.projectHits.map((p, i) => (
-            <motion.li
+            <m.li
               key={p.title}
               className={"usage-seg" + (p.used ? " is-used" : "")}
               title={`${p.title}${p.used ? "" : " (not used)"}`}
@@ -39,7 +40,7 @@ function SkillCard({ cat, delay }) {
               transition={{ duration: 0.5, ease: EASE, delay: delay + 0.15 + i * 0.05 }}
             >
               <span className="sr-only">{p.title}: {p.used ? "uses this stack" : "does not"}</span>
-            </motion.li>
+            </m.li>
           ))}
         </ol>
         <p className="usage-note">

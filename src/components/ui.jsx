@@ -1,13 +1,13 @@
 // Small shared building blocks for the motion layer.
 import { forwardRef, Fragment, useEffect, useId, useRef, useState } from "react";
-import { animate, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { animate, m, useInView, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 
 export const EASE = [0.22, 1, 0.36, 1];
 
 // Fade + rise when the element scrolls into view (once). Forwards its ref so
 // it can sit directly inside <AnimatePresence mode="popLayout">.
 export const Reveal = forwardRef(function Reveal({ as = "div", children, delay = 0, y = 28, className, ...rest }, ref) {
-  const Tag = motion[as];
+  const Tag = m[as];
   return (
     <Tag
       ref={ref}
@@ -73,7 +73,7 @@ function Scramble({ text, start, delay = 0 }) {
 // Word-by-word masked reveal for headings. Screen readers get the plain text.
 // With `scramble`, each word also decodes from random glyphs as it rises.
 export function SplitText({ as = "h2", text, className, delay = 0, stagger = 0.06, animateOnMount = false, scramble = false }) {
-  const Tag = motion[as];
+  const Tag = m[as];
   const words = text.split(" ");
   const ref = useRef(null);
   const reduced = useReducedMotion();
@@ -93,12 +93,12 @@ export function SplitText({ as = "h2", text, className, delay = 0, stagger = 0.0
       {words.map((word, i) => (
         <Fragment key={i}>
           <span className="split-word" aria-hidden="true">
-            <motion.span
+            <m.span
               className="split-inner"
               variants={{ hidden: { y: "110%" }, show: { y: "0%", transition: { duration: 0.9, ease: EASE } } }}
             >
               {scramble && !reduced ? <Scramble text={word} start={decoding} delay={delay + i * stagger} /> : word}
-            </motion.span>
+            </m.span>
           </span>
           {i < words.length - 1 && " "}
         </Fragment>
@@ -146,9 +146,9 @@ export function Magnetic({ children, strength = 0.35 }) {
   };
 
   return (
-    <motion.span className="magnetic" style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={reset}>
+    <m.span className="magnetic" style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={reset}>
       {children}
-    </motion.span>
+    </m.span>
   );
 }
 

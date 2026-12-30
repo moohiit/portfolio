@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { certificates } from "../data.js";
+import Icon from "./Icon.jsx";
 
 // Horizontal, swipeable gallery (scroll-snap) instead of an auto-playing slider.
 export default function Certificates() {
@@ -11,7 +12,7 @@ export default function Certificates() {
         <a className="card spot cert-card" key={cert.title} href={cert.link} target="_blank" rel="noopener noreferrer">
           <div className="cert-img">
             {imgError[i] ? (
-              <i className="fas fa-certificate" aria-hidden="true"></i>
+              <Icon name="fas fa-certificate" />
             ) : (
               <img
                 src={cert.image}
@@ -25,7 +26,7 @@ export default function Certificates() {
           <div className="cert-body">
             <h4 className="cert-title">{cert.title}</h4>
             <span className="text-link">
-              View certificate <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              View certificate <Icon name="fas fa-arrow-up-right-from-square" />
             </span>
           </div>
         </a>

@@ -3,6 +3,7 @@
 // behind the Quikkred Collect lender API. Real Web Crypto, all in the browser;
 // nothing is sent over the network.
 import { useEffect, useRef, useState } from "react";
+import Icon from "./Icon.jsx";
 
 const SERVER_SECRET = "whsec_demo_4f9a2c";
 const PATH = "/v1/collections";
@@ -114,7 +115,7 @@ function Check({ c }) {
   const icon = c.ok === "replay" ? "fa-rotate-left" : c.ok ? "fa-check" : "fa-xmark";
   return (
     <li className={"api-check" + (c.ok === false ? " is-fail" : c.ok === "replay" ? " is-replay" : "")}>
-      <i className={"fas " + icon} aria-hidden="true"></i>
+      <Icon name={"fas " + icon} />
       {c.text}
     </li>
   );
@@ -205,7 +206,7 @@ export default function ApiPlayground() {
             <dd className="api-key">
               <span>{key}</span>
               <button type="button" className="api-mini" onClick={() => setKey(newKey())} title="New key" aria-label="Generate a new idempotency key">
-                <i className="fas fa-rotate" aria-hidden="true"></i>
+                <Icon name="fas fa-rotate" />
               </button>
             </dd>
           </div>
@@ -229,16 +230,16 @@ export default function ApiPlayground() {
 
         <div className="api-actions">
           <button type="button" className="btn btn-primary btn-sm" onClick={signAndSend} disabled={busy}>
-            <i className="fas fa-signature" aria-hidden="true"></i> Sign &amp; send
+            <Icon name="fas fa-signature" /> Sign &amp; send
           </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={replay} disabled={busy || !last}>
-            <i className="fas fa-rotate-left" aria-hidden="true"></i> Replay
+            <Icon name="fas fa-rotate-left" /> Replay
           </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={tamper} disabled={busy || !last}>
-            <i className="fas fa-user-secret" aria-hidden="true"></i> Tamper
+            <Icon name="fas fa-user-secret" /> Tamper
           </button>
           <button type="button" className="btn btn-ghost btn-sm" onClick={stale} disabled={busy}>
-            <i className="fas fa-clock-rotate-left" aria-hidden="true"></i> Old request
+            <Icon name="fas fa-clock-rotate-left" /> Old request
           </button>
         </div>
       </div>
