@@ -4,6 +4,10 @@ Personal portfolio of **Mohit Patel**, Backend Developer at Quikkred (Fintech) �
 
 Built as a fully static, serverless React app: no backend server, deployable to any static host. The contact form posts to Web3Forms, and all dynamic data (GitHub stats, repositories, visitor counts) is fetched client-side from public APIs.
 
+| The hero | Selected work | A build story |
+|---|---|---|
+| ![The hero: name, role, and a live console card with stats and the live status of five products](docs/screenshots/home.jpg) | ![The Fluxus Forge card in Selected Work, with its screenshot, architecture notes and tech chips](docs/screenshots/projects.jpg) | ![The PrivateChat build story with its animated diagram of one encrypted message](docs/screenshots/build-story.jpg) |
+
 ## Sections
 
 1. **Hero** — WebGL shader background over a perspective grid floor, display-type name reveal, typewriter roles, and a "live console" card (experience stats, what's being built now, and live reachability and latency for the products, probed from the visitor's browser)
@@ -75,6 +79,13 @@ SEO files (`sitemap.xml`, `robots.txt`, resume PDF) are emitted at the site root
 
 - `main` — React app (current)
 - `backup/html-portfolio` — archived original HTML/CSS version
+
+## Projects on the site
+
+- [AI Playground](https://github.com/moohiit/ai-playground): ten GenAI tools in one Next.js app, plus Splitzy, its AI expense tracker [on Google Play](https://play.google.com/store/apps/details?id=com.moohiit.expensetracker) · [live](https://aiplayground.mohitpatel.org)
+- [PrivateChat](https://github.com/moohiit/PrivateChat): one-to-one chat encrypted in the browser; the servers relay only ciphertext · [live demo](https://chat.mohitpatel.org/demo)
+- [ShopEase](https://github.com/moohiit/e-com-shop): multi-vendor marketplace with one-click shopper, seller and admin demos · [live](https://shopease.mohitpatel.org)
+- [SastaGram](https://github.com/moohiit/sastagram): social app with stories, polls and real-time chat · [live](https://sastagram.mohitpatel.org)
 
 ## License
 
